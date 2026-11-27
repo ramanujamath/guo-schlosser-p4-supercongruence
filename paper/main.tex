@@ -1,0 +1,459 @@
+% Revised manuscript. Lines marked "AUTHOR-CHECK" flag places where the
+% author should confirm a detail before submission.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\pmodd}[1]{\ (\mathrm{mod}\ #1)}
+
+\begin{document}
+
+\title[A fourth-power supercongruence of Guo--Schlosser type]{A fourth-power supercongruence arising\\ from a conjecture of Guo and Schlosser}
+\author{}
+% or list IIIT Hyderabad; use the same affiliation everywhere.
+\subjclass[2020]{Primary 11A07; Secondary 33C20, 33D15}
+\keywords{supercongruences, truncated hypergeometric series, Karlsson--Minton summation, $q$-supercongruences}
+
+\begin{abstract}
+Let $p$ be a prime with $p\equiv 3\pmod 7$. We prove that
+\[
+\sum_{k=0}^{p-1}(14k+1)\,\frac{(1/7)_k^{\,7}}{k!^{\,7}}\equiv 0 \pmod{p^4},
+\]
+where $(a)_k=a(a+1)\cdots(a+k-1)$. This is the classical ($q=1$) form of one
+case of a conjecture of Guo and Schlosser, who proved the corresponding
+$q$-congruence modulo the cube of a cyclotomic polynomial and conjectured that
+it holds modulo the fourth power. The proof applies one terminating summation
+formula, due to Gasper, with two different choices of parameters. Each choice
+gives an exact identity that expresses the sum through correction terms of
+order $p^2$ and $p^3$. Comparing the two identities removes the $p^2$ term, and
+what remains vanishes modulo $p^4$ because of a symmetry under $k\mapsto N-k$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The result}
+For a number $a$ and an integer $k\ge 0$, the \emph{rising factorial} is
+\[
+(a)_k=a(a+1)\cdots(a+k-1),\qquad (a)_0=1.
+\]
+Our main result is the following.
+
+\begin{theorem}\label{thm:main}
+Let $p$ be a prime with $p\equiv 3\pmod 7$. Then
+\begin{equation}\label{eq:main}
+\sum_{k=0}^{p-1}(14k+1)\,\frac{(1/7)_k^{\,7}}{k!^{\,7}}\equiv 0\pmod{p^4}.
+\end{equation}
+\end{theorem}
+
+The summands are rational numbers. Here and below, a congruence between rational
+numbers is read in the $p$-adic integers $\Zp$: for $x,y\in\Q$ we write
+$x\equiv y\pmod{p^r}$ when $x-y=p^r\cdot a/b$ with integers $a,b$ and $p\nmid b$.
+A rational number whose numerator and denominator are both prime to $p$ is
+called a \emph{$p$-adic unit}.
+
+Numerically, the modulus $p^4$ is exactly right: for each of the $72$ primes
+$p\equiv 3\pmod 7$ with $3<p<3000$, the sum in~\eqref{eq:main} is divisible
+by $p^4$ but not by $p^5$ (see Remark~\ref{rem:numerics}).
+
+\subsection{Background}
+Congruences of this kind, in which a truncated hypergeometric sum is divisible
+by a higher power of $p$ than one would expect, are called
+\emph{supercongruences}. Many of them have \emph{$q$-analogues}: polynomial
+identities in a variable $q$ that reduce to the classical statement at $q=1$.
+To state the relevant one, write
+\[
+(x;q)_k=(1-x)(1-xq)\cdots(1-xq^{k-1}),\qquad [m]=\frac{1-q^m}{1-q}=1+q+\cdots+q^{m-1},
+\]
+and let $\Phi_n(q)$ be the $n$-th cyclotomic polynomial. Note that
+$\Phi_p(q)=[p]$ for a prime $p$, so $\Phi_p(1)=p$.
+
+For odd integers $d\ge 5$ and $n\equiv -1/2\pmod d$, Guo and Schlosser proved
+\cite{GS-Symmetry} that
+\begin{equation}\label{eq:qGS}
+\sum_{k=0}^{n-1}[2dk+1]\,\frac{(q;q^d)_k^{\,d}}{(q^d;q^d)_k^{\,d}}\,q^{d(d-3)k/2}\equiv 0\pmod{\Phi_n(q)^3},
+\end{equation}
+and they later extended this to a two-parameter family
+$[2dk+r]\,(q^r;q^d)_k^d/(q^d;q^d)_k^d\,q^{d(d-r-2)k/2}$ with
+$n\equiv -r/2\pmod d$ \cite[Theorem~1.1]{GS-Bull}. They conjectured that the
+family holds modulo $\Phi_n(q)^4$ whenever $d\ge 5$ \cite[Conjecture~3]{GS-RACSAM};
+in \cite{GS-Bull} they say they expect the full conjecture to be difficult. For other $q$-supercongruences modulo the fourth power of a cyclotomic polynomial, see \cite{GS-Results}.
+
+Take $d=7$, $r=1$ and $n=p$. The condition $p\equiv -1/2\pmod 7$ says
+$2p\equiv -1\pmod 7$, that is, $p\equiv 3\pmod 7$. Setting $q=1$ turns $[14k+1]$
+into $14k+1$ and $(q;q^7)_k/(q^7;q^7)_k$ into $(1/7)_k/k!$ (each factor
+$(1-q^{7j+1})/(1-q^{7j+7})$ tends to $(7j+1)/(7j+7)$). For $k\le p-1$ the
+denominator $(q^7;q^7)_k$ is prime to $\Phi_p(q)$, so~\eqref{eq:qGS} specialises
+to~\eqref{eq:main} modulo $p^3$. Theorem~\ref{thm:main} is the corresponding
+statement modulo $p^4$, which is what the conjecture of Guo and Schlosser
+predicts at $q=1$. It does not prove the $q$-analogue itself.
+
+\subsection{Idea of the proof}
+Put $N=(5p-1)/7$. The terms with $N<k\le p-1$ are divisible by $p^7$, so only
+the partial sum $S_N=\sum_{k\le N}$ matters. We use a summation formula of
+Gasper (Lemma~\ref{lem:gasper}): a finite sum of products of rising factorials
+that is exactly $0$. With two different choices of its free parameters, the
+summand becomes the $k$-th term of $S_N$ multiplied by a correction factor of
+the form $1+O(p^2)$. This gives two exact identities. Expanding the correction
+factors in powers of $p$ gives two congruences modulo $p^4$ that involve $S_N$
+and two auxiliary sums $H_D$ and $H_E$ (defined in~\eqref{eq:HDHE}).
+Eliminating $H_D$ gives $S_N\equiv 70p^3H_E\pmod{p^4}$. Finally, the
+substitution $k\mapsto N-k$ changes the sign of each term of $H_E$ modulo $p$,
+so $H_E\equiv 0\pmod p$.
+
+\subsection*{Organisation}
+Section~\ref{sec:lemma} states and derives the summation formula.
+Section~\ref{sec:identities} specialises it to two exact identities.
+Section~\ref{sec:expansion} expands them modulo $p^4$, and
+Section~\ref{sec:reflection} proves the vanishing of $H_E$ modulo $p$.
+Section~\ref{sec:proof} completes the proof, and Section~\ref{sec:remarks}
+contains remarks.
+
+\section{A terminating summation formula}\label{sec:lemma}
+
+The following identity is the $q\to 1$ limit of a summation formula of
+Gasper~\cite[Eq.~(5.13)]{Gasper97} (see also \cite[Ex.~2.33(i)]{GR} and, for
+related formulas, \cite{Gasper81}). Gasper's formula is a \emph{Karlsson--Minton
+type} summation: some of its parameters differ by nonnegative integers
+$n_1,\dots,n_m$, and the formula needs this. We only need the case in which the sum is
+finite, which is~\cite[Eq.~(2.3)]{GS-Bull}.
+
+\begin{lemma}\label{lem:gasper}
+Let $N,n_1,\dots,n_m$ be nonnegative integers with $N>n_1+\cdots+n_m$, and let
+$\alpha,\beta_1,\dots,\beta_m$ be numbers with $\alpha\ne 0$ such that none of
+the rising factorials in the denominators below vanishes for $0\le k\le N$.
+Then
+\begin{equation}\label{eq:gasper}
+\sum_{k=0}^{N}\frac{\alpha+2k}{\alpha}\cdot
+\frac{(\alpha)_k\,(-N)_k}{k!\,(\alpha+N+1)_k}
+\prod_{i=1}^{m}\frac{(\beta_i)_k\,(\alpha+n_i+1-\beta_i)_k}{(\alpha+1-\beta_i)_k\,(\beta_i-n_i)_k}=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\nu=n_1+\cdots+n_m$. For $N>\nu$, Gasper's formula in the terminating form
+\cite[Eq.~(2.3)]{GS-Bull} reads
+\[
+\sum_{k=0}^{N}\frac{1-aq^{2k}}{1-a}\cdot\frac{(a;q)_k\,(q^{-N};q)_k}{(q;q)_k\,(aq^{N+1};q)_k}
+\prod_{i=1}^{m}\frac{(e_i;q)_k\,(aq^{n_i+1}/e_i;q)_k}{(aq/e_i;q)_k\,(e_iq^{-n_i};q)_k}\,q^{(N-\nu)k}=0.
+\]
+(In \cite{GS-Bull} the factor $(1-aq^{2k})/(1-a)$ is written as
+$(q\sqrt a,-q\sqrt a;q)_k/(\sqrt a,-\sqrt a;q)_k$; the two are equal.) Put
+$a=q^{\alpha}$ and $e_i=q^{\beta_i}$ and let $q\to 1$. The sum is finite, so
+we may take the limit term by term. For every $x$,
+\[
+\lim_{q\to 1}\frac{(q^x;q)_k}{(1-q)^k}=(x)_k ,
+\]
+and each term has equally many $q$-shifted factorials in the numerator and
+in the denominator, so the powers of $1-q$ cancel. This turns every ratio of
+$q$-shifted factorials into the corresponding ratio of rising factorials.
+Moreover $(1-q^{\alpha+2k})/(1-q^{\alpha})\to(\alpha+2k)/\alpha$ and
+$q^{(N-\nu)k}\to 1$. This gives~\eqref{eq:gasper}.
+\end{proof}
+
+The hypothesis $N>n_1+\cdots+n_m$ cannot be dropped: for $N=n_1+\cdots+n_m$
+the sum is in general not zero. Both the lemma and this remark are checked in
+exact arithmetic by the script \texttt{verify\_lemma.py} accompanying this paper.
+
+\section{Two exact identities}\label{sec:identities}
+
+From now on, $p$ is a prime with $p\equiv 3\pmod 7$ and $p>3$. The primes
+$\equiv 3\pmod 7$ are $3,17,31,59,\dots$, so $p\ge 17$. Write
+\begin{equation}\label{eq:hN}
+p=7h+3,\qquad N=5h+2=\frac{5p-1}{7},
+\end{equation}
+so that
+\begin{equation}\label{eq:Nrel}
+7N+1=5p,\qquad 14N+2=10p.
+\end{equation}
+Since $p$ is odd, $7h$ is even, so $h$ is even, and therefore $N$ is even.
+
+We use the notation
+\begin{equation}\label{eq:TA}
+A_k=\frac{(1/7)_k}{k!},\qquad T_k=(14k+1)A_k^{\,7},\qquad S_N=\sum_{k=0}^{N}T_k .
+\end{equation}
+Thus $T_k$ is the $k$-th term of~\eqref{eq:main}. For $0\le k\le N$ the numbers
+$A_k$ and $T_k$ lie in $\Zp$. Indeed, $(1/7)_k=\prod_{j<k}(7j+1)/7$, and
+$7j+1$ is prime to $p$ for $0\le j\le N-1$: we have $7j+1<5p$, and among
+$p,2p,3p,4p$ none is $\equiv 1\pmod 7$, because
+$p,2p,3p,4p\equiv 3,6,2,5\pmod 7$. Also $k!$ is prime to $p$ because $k\le N<p$.
+
+\subsection{The correction factors}
+For an integer $u$ and $0\le k\le N$, set
+\begin{equation}\label{eq:r}
+r_k(u)=\prod_{j=0}^{k-1}\frac{1+\dfrac{up}{7j+1}}{1-\dfrac{up}{7j+7}},
+\end{equation}
+and for a list $U$ of integers (repetitions allowed) set
+$R_U(k)=\prod_{u\in U}r_k(u)$. All the numbers $7j+1$ and $7j+7$ in
+\eqref{eq:r} are prime to $p$ (for $7j+7=7(j+1)$ use $j+1\le N<p$), so every
+factor in \eqref{eq:r} lies in $1+p\Zp$, and so does $R_U(k)$.
+
+The link with Lemma~\ref{lem:gasper} is the identity
+\begin{equation}\label{eq:pair}
+\frac{\bigl(\tfrac{1+up}{7}\bigr)_k}{\bigl(1-\tfrac{up}{7}\bigr)_k}=A_k\,r_k(u),
+\end{equation}
+which follows by writing
+$\bigl(\tfrac{1+up}{7}\bigr)_k=\prod_{j<k}\tfrac{7j+1}{7}\bigl(1+\tfrac{up}{7j+1}\bigr)$
+and $\bigl(1-\tfrac{up}{7}\bigr)_k=\prod_{j<k}(j+1)\bigl(1-\tfrac{up}{7j+7}\bigr)$.
+So a numerator parameter $(1+up)/7$ paired with a denominator parameter
+$1-up/7$ contributes $A_k\,r_k(u)$.
+
+\begin{proposition}\label{prop:identities}
+With $U_0=(1,-1,3,-3,5,-5)$ and $U_1=(1,1,1,1,1,-5)$,
+\begin{equation}\label{eq:twoids}
+\sum_{k=0}^{N}T_k\,R_{U_0}(k)=0\qquad\text{and}\qquad\sum_{k=0}^{N}T_k\,R_{U_1}(k)=0 .
+\end{equation}
+These are exact identities between rational numbers.
+\end{proposition}
+
+\begin{proof}
+In Lemma~\ref{lem:gasper} take $m=3$, $\alpha=1/7$ and
+$(n_1,n_2,n_3)=(2h,2h,h)$. Then $n_1+n_2+n_3=5h=N-2<N$, so the lemma applies.
+In both cases below:
+\begin{itemize}
+\item $(\alpha+2k)/\alpha=14k+1$ and $(\alpha)_k/k!=A_k$;
+\item $-N=(1-5p)/7$ and $\alpha+N+1=1+5p/7$, so by~\eqref{eq:pair} the pair
+$(-N)_k/(\alpha+N+1)_k$ contributes $A_k\,r_k(-5)$;
+\item $\beta_3=4/7$, so $(\beta_3)_k$ cancels against $(\alpha+1-\beta_3)_k=(4/7)_k$.
+\end{itemize}
+Using $2h=(2p-6)/7$ and $h=(p-3)/7$, the remaining parameters are as follows.
+
+\emph{First identity:} $\beta_1=(1-3p)/7$, $\beta_2=(1-p)/7$, $\beta_3=4/7$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& numerator & denominator & contributes \\
+\midrule
+$i=1$ & $\beta_1=\frac{1-3p}{7}$ & $\alpha+1-\beta_1=1+\frac{3p}{7}$ & $A_k\,r_k(-3)$\\[2pt]
+      & $\alpha+n_1+1-\beta_1=\frac{1+5p}{7}$ & $\beta_1-n_1=1-\frac{5p}{7}$ & $A_k\,r_k(5)$\\[2pt]
+$i=2$ & $\beta_2=\frac{1-p}{7}$ & $\alpha+1-\beta_2=1+\frac{p}{7}$ & $A_k\,r_k(-1)$\\[2pt]
+      & $\alpha+n_2+1-\beta_2=\frac{1+3p}{7}$ & $\beta_2-n_2=1-\frac{3p}{7}$ & $A_k\,r_k(3)$\\[2pt]
+$i=3$ & $\alpha+n_3+1-\beta_3=\frac{1+p}{7}$ & $\beta_3-n_3=1-\frac{p}{7}$ & $A_k\,r_k(1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with the pair from $-N$, the summand of \eqref{eq:gasper} is
+$(14k+1)A_k\cdot A_k^6\,R_{U_0}(k)=T_k\,R_{U_0}(k)$.
+
+\emph{Second identity:} $\beta_1=\beta_2=(1+p)/7$, $\beta_3=4/7$. For
+$i=1,2$ we get $\alpha+n_i+1-\beta_i=(1+p)/7$ and
+$\alpha+1-\beta_i=\beta_i-n_i=1-p/7$, so each of $i=1,2$ contributes
+$A_k^2\,r_k(1)^2$, and $i=3$ contributes $A_k\,r_k(1)$ as before. With the pair
+from $-N$, the summand is $T_k\,R_{U_1}(k)$.
+
+No denominator vanishes: apart from $(4/7)_k$, every denominator has the form
+$(1+cp/7)_k$ with $c\in\{\pm1,\pm3,\pm5\}$, and $1+cp/7+j=0$ would force
+$7\mid cp$, which is impossible.
+\end{proof}
+
+\section{Expansion modulo \texorpdfstring{$p^4$}{p\^{}4}}\label{sec:expansion}
+
+Define, for $0\le k\le N$,
+\begin{equation}\label{eq:DE}
+D_k=\sum_{j=0}^{k-1}\left(\frac{1}{(7j+1)^2}-\frac{1}{(7j+7)^2}\right),\qquad
+E_k=\sum_{j=0}^{k-1}\left(\frac{1}{(7j+1)^3}+\frac{1}{(7j+7)^3}\right),
+\end{equation}
+which lie in $\Zp$, and for a list $U$ write $C_r(U)=\sum_{u\in U}u^r$.
+
+\begin{lemma}\label{lem:expansion}
+Let $U$ be a list of integers with $C_1(U)=0$. Then for $0\le k\le N$,
+\[
+R_U(k)\equiv 1-\frac{C_2(U)}{2}\,p^2D_k+\frac{C_3(U)}{3}\,p^3E_k\pmod{p^4}.
+\]
+\end{lemma}
+
+\begin{proof}
+We use the $p$-adic logarithm $\log(1+x)=\sum_{n\ge1}(-1)^{n-1}x^n/n$, which
+converges for $x\in p\Zp$ and satisfies $\log(yz)=\log y+\log z$ for
+$y,z\in 1+p\Zp$. If $v_p(x)\ge 1$, then for $n\ge 2$ we have
+$v_p(x^n/n)=n\,v_p(x)-v_p(n)>v_p(x)$, since $v_p(n)\le n-2$ for $p\ge 5$. Hence
+$v_p(\log(1+x))=v_p(x)$. In particular $\log$ is injective on $1+p\Zp$, and
+$\log(1+x)\equiv 0\pmod{p^4}$ implies $x\equiv 0\pmod{p^4}$.
+
+Let $x=up/(7j+1)$ and $y=up/(7j+7)$. Since $p\ge 17$, the terms with $n\ge 4$
+in the logarithm series have valuation at least $n-v_p(n)\ge 4$, so
+\[
+\log\frac{1+x}{1-y}\equiv (x+y)-\frac{x^2-y^2}{2}+\frac{x^3+y^3}{3}\pmod{p^4}.
+\]
+Summing over $j<k$ and over $u\in U$ gives
+\[
+L:=\log R_U(k)\equiv C_1(U)\,p\sum_{j<k}\Bigl(\frac{1}{7j+1}+\frac{1}{7j+7}\Bigr)
+-\frac{C_2(U)}{2}p^2D_k+\frac{C_3(U)}{3}p^3E_k\pmod{p^4}.
+\]
+The first term is $0$ because $C_1(U)=0$. Let $M$ be the right-hand side of
+the claimed congruence minus $1$, so $M\in p^2\Zp$ and $L\equiv M\pmod{p^4}$.
+Since $M^2/2\in p^4\Zp$ and the higher terms are smaller still,
+$\log(1+M)\equiv M\equiv L\pmod{p^4}$. Writing $R_U(k)=(1+M)(1+z)$ with
+$z\in p\Zp$, we get $\log(1+z)=L-\log(1+M)\equiv 0\pmod{p^4}$, so
+$z\equiv 0\pmod{p^4}$ and $R_U(k)\equiv 1+M\pmod{p^4}$.
+\end{proof}
+
+Now set
+\begin{equation}\label{eq:HDHE}
+H_D=\sum_{k=0}^{N}T_kD_k,\qquad H_E=\sum_{k=0}^{N}T_kE_k .
+\end{equation}
+
+\begin{proposition}\label{prop:reduction}
+$S_N\equiv 70\,p^3H_E\pmod{p^4}$.
+\end{proposition}
+
+\begin{proof}
+For $U_0=(1,-1,3,-3,5,-5)$ we have $C_1=0$, $C_2=2(1+9+25)=70$ and $C_3=0$,
+so Lemma~\ref{lem:expansion} gives $R_{U_0}(k)\equiv 1-35p^2D_k\pmod{p^4}$.
+For $U_1=(1,1,1,1,1,-5)$ we have $C_1=0$, $C_2=5+25=30$ and $C_3=5-125=-120$,
+so $R_{U_1}(k)\equiv 1-15p^2D_k-40p^3E_k\pmod{p^4}$. Since every $T_k$ with
+$k\le N$ lies in $\Zp$, substituting into Proposition~\ref{prop:identities} gives
+\begin{align}
+S_N&\equiv 35p^2H_D\pmod{p^4},\label{eq:first}\\
+S_N&\equiv 15p^2H_D+40p^3H_E\pmod{p^4}.\label{eq:second}
+\end{align}
+Subtracting, $20p^2H_D\equiv 40p^3H_E\pmod{p^4}$. Since $20$ is a $p$-adic
+unit, $H_D\equiv 2pH_E\pmod{p^2}$. Putting this into~\eqref{eq:first} gives
+$S_N\equiv 70p^3H_E\pmod{p^4}$.
+\end{proof}
+
+\section{The symmetry \texorpdfstring{$k\mapsto N-k$}{k -> N-k}}\label{sec:reflection}
+
+\begin{proposition}\label{prop:HE}
+$H_E\equiv 0\pmod p$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: $T_{N-k}\equiv -T_k\pmod p$ for $0\le k\le N$.}
+We have $A_k=(-1)^k\binom{-1/7}{k}$, where
+$\binom{x}{k}=x(x-1)\cdots(x-k+1)/k!$. By~\eqref{eq:Nrel},
+$N=(5p-1)/7\equiv -1/7\pmod p$. Since $k!$ is a $p$-adic unit,
+$\binom{x}{k}$ is a polynomial in $x$ with coefficients in $\Zp$, so
+\[
+A_k\equiv(-1)^k\binom{N}{k}\pmod p.
+\]
+Because $N$ is even, $A_{N-k}\equiv(-1)^{N-k}\binom{N}{N-k}=(-1)^k\binom{N}{k}\equiv A_k\pmod p$.
+Moreover, by~\eqref{eq:Nrel}, $14(N-k)+1=10p-(14k+1)\equiv-(14k+1)\pmod p$.
+Multiplying, $T_{N-k}=(14(N-k)+1)A_{N-k}^7\equiv -T_k\pmod p$.
+
+\emph{Step 2: $E_{N-k}\equiv E_k\pmod p$ for $0\le k\le N$.}
+By~\eqref{eq:Nrel}, $7j+1=5p-7(N-j)\equiv -7(N-j)\pmod p$. For $j\le k-1$ we
+have $1\le N-j\le N<p$, so we may invert, and with
+$H^{(3)}_m=\sum_{r=1}^{m}r^{-3}$,
+\[
+E_k\equiv\frac{1}{343}\left(-\sum_{j=0}^{k-1}\frac{1}{(N-j)^3}+\sum_{j=0}^{k-1}\frac{1}{(j+1)^3}\right)
+=\frac{1}{343}\Bigl(H^{(3)}_k+H^{(3)}_{N-k}-H^{(3)}_N\Bigr)\pmod p .
+\]
+The right-hand side does not change when $k$ is replaced by $N-k$.
+
+\emph{Step 3.} By Steps 1 and 2, $T_{N-k}E_{N-k}\equiv -T_kE_k\pmod p$, so the
+terms of $H_E$ cancel in pairs $\{k,N-k\}$ with $k\ne N/2$. The middle term
+$k=N/2$ (recall $N$ is even) has $14k+1=7N+1=5p$, so
+$T_{N/2}E_{N/2}\equiv 0\pmod p$. Hence $H_E\equiv 0\pmod p$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\emph{The case $p>3$.} By Propositions~\ref{prop:reduction} and~\ref{prop:HE},
+$S_N\equiv 0\pmod{p^4}$. It remains to show that the terms with
+$N<k\le p-1$ do not contribute. For such $k$, the product
+$(1/7)_k=\prod_{j<k}(j+1/7)$ contains the factor with $j=N$, namely
+$N+1/7=5p/7$, which is divisible by $p$; all other factors lie in $\Zp$. Since
+$k<p$, the number $k!$ is a $p$-adic unit. Therefore $v_p(A_k)\ge 1$ and
+$v_p(T_k)\ge 7$, so
+\[
+\sum_{k=0}^{p-1}T_k\equiv S_N\equiv 0\pmod{p^4}.
+\]
+
+\emph{The case $p=3$.} Here the sum has three terms, and modulo $3^4=81$,
+\[
+\sum_{k=0}^{2}T_k=1+15\Bigl(\frac17\Bigr)^7+29\Bigl(\frac{4}{49}\Bigr)^7\equiv 1+6+74\equiv 0\pmod{81}.
+\]
+(In fact the sum equals $678235901130/678223072849$, and its numerator is
+divisible by $3^4$ but not by $3^5$.) This completes the proof.
+\qed
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Numerical checks]\label{rem:numerics}
+The accompanying scripts check, in exact arithmetic, the lemma, both identities
+of Proposition~\ref{prop:identities}, and every congruence in
+Sections~\ref{sec:expansion}--\ref{sec:proof} for all primes
+$p\equiv 3\pmod 7$ with $3<p<200$. They also compute the $p$-adic valuation of
+the full sum~\eqref{eq:main} for all primes $p\equiv 3\pmod 7$ below $3000$; it
+is exactly $4$ in every case, so the modulus in Theorem~\ref{thm:main} cannot be
+increased uniformly. For primes in the other residue classes modulo $7$ the sum
+is not divisible by $p^4$. For instance, among primes up to $400$ the valuation
+is $3$ when $p\equiv 6\pmod 7$, $1$ when $p\equiv 1,5\pmod 7$, and $0$ when
+$p\equiv 2,4\pmod 7$.
+\end{remark}
+
+\begin{remark}
+The proof uses two specialisations of the same summation. In the first the
+expansion of the correction factor has only a $p^2$ term, while in the second
+it has both $p^2$ and $p^3$ terms. Comparing them reduces the fourth-power
+congruence to the symmetry of the $p^3$ term under $k\mapsto N-k$. It would be
+interesting to know whether similar pairs of specialisations exist for other
+odd $d\ge 5$ and other values of $r$ in the Guo--Schlosser family, and whether
+the argument can be carried out for the $q$-analogue.
+\end{remark}
+
+\subsection*{Data availability}
+The verification scripts are available at\\
+\url{https://github.com/ramanujamath/guo-schlosser-p4-supercongruence}.
+
+\subsection*{Funding}
+This research received no external funding.
+
+\subsection*{Conflict of interest}
+The author declares that there is no conflict of interest.
+
+\begin{thebibliography}{9}
+
+\bibitem{Gasper81}
+G.~Gasper, \emph{Summation formulas for basic hypergeometric series},
+SIAM J. Math. Anal. \textbf{12} (1981), 196--200.
+\url{https://doi.org/10.1137/0512020}.
+
+\bibitem{Gasper97}
+G.~Gasper, \emph{Elementary derivations of summation and transformation
+formulas for $q$-series}, in: M.~E.~H. Ismail, D.~R. Masson and M.~Rahman (eds.),
+Special Functions, $q$-Series and Related Topics, Fields Inst. Commun.
+\textbf{14}, Amer. Math. Soc., Providence, RI, 1997, 55--70.
+
+\bibitem{GR}
+G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed.,
+Encyclopedia of Mathematics and its Applications \textbf{96}, Cambridge
+University Press, Cambridge, 2004. \url{https://doi.org/10.1017/CBO9780511526251}.
+
+\bibitem{GS-Symmetry}
+V.~J.~W. Guo and M.~J. Schlosser, \emph{Some new $q$-congruences for truncated
+basic hypergeometric series}, Symmetry \textbf{11} (2019), no.~2, Article 268, 12~pp.
+\url{https://doi.org/10.3390/sym11020268}.
+% AUTHOR-CHECK: confirm the theorem number for (1.2) in this paper.
+
+\bibitem{GS-Results}
+V.~J.~W. Guo and M.~J. Schlosser, \emph{A new family of $q$-supercongruences
+modulo the fourth power of a cyclotomic polynomial}, Results Math. \textbf{75}
+(2020), Article 155, 13~pp. \url{https://doi.org/10.1007/s00025-020-01272-7}.
+
+\bibitem{GS-RACSAM}
+V.~J.~W. Guo and M.~J. Schlosser, \emph{Some $q$-supercongruences modulo the
+square and cube of a cyclotomic polynomial}, Rev. R. Acad. Cienc. Exactas
+F\'is. Nat. Ser. A Mat. RACSAM \textbf{115} (2021), Article 132, 9~pp.
+\url{https://doi.org/10.1007/s13398-021-01070-y}.
+
+\bibitem{GS-Bull}
+V.~J.~W. Guo and M.~J. Schlosser, \emph{A family of $q$-supercongruences modulo
+the cube of a cyclotomic polynomial}, Bull. Aust. Math. Soc. \textbf{105}
+(2022), 296--302. \url{https://doi.org/10.1017/S0004972721000630}.
+
+\end{thebibliography}
+
+\end{document}
